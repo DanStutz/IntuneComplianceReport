@@ -1,0 +1,12 @@
+# CODEOWNERS
+
+* @DanStutz @franklesniak
+
+.github/workflows/ @DanStutz @franklesniak
+.github/copilot-instructions.md @DanStutz @franklesniak
+.github/instructions/ @DanStutz @franklesniak
+.cursor/rules/ @DanStutz @franklesniak
+AGENTS.md @DanStutz @franklesniak
+CLAUDE.md @DanStutz @franklesniak
+GEMINI.md @DanStutz @franklesniak
+.hermes.md @DanStutz @franklesniak

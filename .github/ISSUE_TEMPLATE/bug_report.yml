@@ -1,0 +1,100 @@
+name: Bug Report
+description: Report a bug or unexpected behavior.
+title: "[Bug] "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not use this form for security vulnerabilities; report security concerns privately using SECURITY.md.
+
+  - type: checkboxes
+    id: pre_flight
+    attributes:
+      label: Pre-flight checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+        - label: I reviewed the project documentation or specification where relevant.
+          required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the bug clearly.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - PowerShell module
+        - Microsoft Graph interaction
+        - Report output
+        - Tests or fixtures
+        - Documentation
+        - GitHub Actions or repository tooling
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps to reproduce
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs_output
+    attributes:
+      label: Logs or error output
+      description: Review logs for secrets, tenant identifiers, customer data, real device names, and credentials before submitting.
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: powershell_version
+    attributes:
+      label: PowerShell version
+      placeholder: Windows PowerShell 5.1 or PowerShell 7.4.x/7.5.x/7.6.x
+    validations:
+      required: false
+
+  - type: input
+    id: operating_system
+    attributes:
+      label: Operating system
+      placeholder: Windows 11, Ubuntu 24.04, macOS 15
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+    validations:
+      required: false

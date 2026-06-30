@@ -1,0 +1,69 @@
+name: Feature Request
+description: Suggest a new feature or enhancement.
+title: "[Feature] "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: checkboxes
+    id: pre_flight
+    attributes:
+      label: Pre-flight checklist
+      options:
+        - label: I searched existing issues and discussions for this request.
+          required: true
+        - label: I reviewed the specification or documentation where relevant.
+          required: false
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Problem or motivation
+      description: Describe the problem you are trying to solve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you want.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - PowerShell module
+        - Microsoft Graph interaction
+        - Report output
+        - Tests or fixtures
+        - Documentation
+        - GitHub Actions or repository tooling
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: Describe what must be true for this request to be complete.
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives_considered
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+    validations:
+      required: false

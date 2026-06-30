@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+
+contact_links:
+  - name: Contributing Guide
+    url: https://github.com/franklesniak/IntuneComplianceReport/blob/HEAD/CONTRIBUTING.md
+    about: Read the contributing guide before opening an issue.
+
+  - name: Security Vulnerabilities
+    url: https://github.com/franklesniak/IntuneComplianceReport/blob/HEAD/SECURITY.md
+    about: Report security issues privately using SECURITY.md. Do not open a public issue.
+
+  - name: Questions and Discussions
+    url: https://github.com/franklesniak/IntuneComplianceReport/discussions
+    about: Ask questions and discuss ideas that are not bug reports or security reports.

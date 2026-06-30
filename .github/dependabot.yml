@@ -1,0 +1,94 @@
+# Dependabot Configuration
+#
+# Purpose: Automatically monitor and create PRs for dependency updates
+#
+# This configuration monitors:
+#   - npm (package.json) - Markdown tooling dependencies, not a Node app
+#   - pip (pyproject.toml) - repository-tooling Python dependencies
+#   - GitHub Actions (workflows) - Action version updates
+#   - pre-commit (.pre-commit-config.yaml) - Pre-commit hook updates
+#
+# Update schedule: Weekly (reduces PR noise while maintaining currency)
+#
+# Grouping strategy: Minor and patch updates are grouped to reduce PR volume.
+# Major updates create individual PRs since they may contain breaking changes.
+#
+# Workflow Version Pinning rule:
+#   The repo-wide rule for how third-party action versions and tool versions
+#   are referenced inside .github/workflows/*.yml lives in the "Workflow
+#   Version Pinning" section of .github/copilot-instructions.md. In short:
+#   action versions live only in `uses:` lines so Dependabot can rewrite them.
+#
+# When an `ignore:` entry is appropriate:
+#   Add an `ignore:` entry below ONLY when a Dependabot-managed dependency
+#   genuinely cannot be expressed without duplication and Dependabot would
+#   otherwise produce partial updates. Each `ignore:` entry MUST include a
+#   YAML comment explaining why the dependency is intentionally not auto-updated.
+#   Do NOT use `ignore:` to silence routine update noise; use the grouping or
+#   schedule controls for that instead.
+#
+version: 2
+updates:
+  # npm dependencies for Markdown tooling (package.json)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 10
+
+  # Python dependencies for repository tooling (pyproject.toml)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      pip-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 10
+
+  # GitHub Actions (workflows)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 10
+
+  # Pre-commit hooks (.pre-commit-config.yaml)
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      pre-commit-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 10

@@ -1,0 +1,154 @@
+template_sync:
+  source_repo: https://github.com/franklesniak/copilot-repo-template.git
+  included_modules:
+    - baseline
+    - agent-instructions
+    - github-platform
+    - github-actions
+    - github-templates
+    - template-sync-support
+    - markdown
+    - powershell
+    - python
+    - json
+    - yaml
+  issue_label_policy: create-manual-follow-up
+  discussions_policy: deferred-planned-render
+  collaboration_policy_follow_up_status: Create the triage label and enable GitHub Discussions immediately after adoption implementation; repository files are configured as though both will exist.
+  host_provider: github
+  local_overrides:
+    - path: README.md
+      reason: Downstream project README tailored for the IntuneComplianceReport PowerShell module.
+      default_decision: SKIP
+    - path: CONTRIBUTING.md
+      reason: Downstream contributor guide tailored for retained PowerShell, GitHub, template-sync, and documentation tooling.
+      default_decision: SKIP
+    - path: SECURITY.md
+      reason: Downstream security policy uses maintainer GitHub profile contact information instead of template default email or private vulnerability reporting copy.
+      default_decision: SKIP
+    - path: CODE_OF_CONDUCT.md
+      reason: Downstream code-of-conduct contact method uses maintainer GitHub profile contact information.
+      default_decision: SKIP
+    - path: LICENSE
+      reason: Downstream MIT license copyright names Danny Stutz and Frank Lesniak.
+      default_decision: SKIP
+    - path: .github/CODEOWNERS
+      reason: Downstream code owners are @DanStutz and @franklesniak.
+      default_decision: SKIP
+    - path: .github/ISSUE_TEMPLATE/
+      reason: Downstream issue forms are tailored for the IntuneComplianceReport PowerShell module and planned triage label and Discussions setup.
+      default_decision: MERGE
+    - path: .github/pull_request_template.md
+      reason: Downstream pull request checklist is tailored for retained PowerShell, GitHub, Markdown, JSON, YAML, and template-sync validation.
+      default_decision: MERGE
+    - path: .github/workflows/python-ci.yml
+      reason: Retained only as repository tooling CI for template-sync and helper-script tests, not as product Python source CI.
+      default_decision: MERGE
+    - path: pyproject.toml
+      reason: Retained only to declare development dependencies for template-sync and repository helper-script tests.
+      default_decision: MERGE
+    - path: pyrightconfig.json
+      reason: Retained only for template-sync and repository helper-script type-checking.
+      default_decision: MERGE
+    - path: .github/instructions/python.instructions.md
+      reason: Retained as protected guidance for repository tooling Python files that remain through template-sync support, not for product source.
+      default_decision: MERGE
+    - path: templates/markdown/
+      reason: Downstream repository does not ship starter Markdown template assets.
+      default_decision: REMOVE-LOCAL
+    - path: templates/powershell/
+      reason: Downstream repository does not ship starter Pester template assets.
+      default_decision: REMOVE-LOCAL
+    - path: templates/json/
+      reason: Downstream repository does not ship starter JSON template assets.
+      default_decision: REMOVE-LOCAL
+    - path: templates/yaml/
+      reason: Downstream repository does not ship starter YAML template assets.
+      default_decision: REMOVE-LOCAL
+    - path: src/copilot_repo_template/
+      reason: Downstream repository removes the upstream sample Python product package; retained Python is repository tooling only.
+      default_decision: REMOVE-LOCAL
+    - path: templates/python/
+      reason: Downstream repository does not ship starter Python template assets; retained Python is repository tooling only.
+      default_decision: REMOVE-LOCAL
+    - path: tests/test_example.py
+      reason: Downstream repository removes tests for the upstream sample Python package.
+      default_decision: REMOVE-LOCAL
+    - path: schemas/README.md
+      reason: Downstream repository keeps template-sync schemas but removes the template worked-example schema documentation.
+      default_decision: REMOVE-LOCAL
+  local_path_ownership:
+    - path: docs/spec/
+      reason: Product specification is downstream-owned project documentation.
+    - path: docs/adoption-support/
+      reason: Adoption prompt artifacts are explicitly retained by maintainer request.
+    - path: _ADOPTION-DIFFICULTIES.md
+      reason: First-adoption difficulty journal is downstream-owned process evidence.
+    - path: _TODO-repo-init.md
+      reason: First-adoption manual follow-up checklist is downstream-owned process state.
+  protected_file_decisions:
+    - path: .github/copilot-instructions.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized this protected-file edit in the active Codex session on 2026-06-29.
+      authorized_scope: Reflect the selected PowerShell/GitHub module set, remove excluded-stack validation references, and bump metadata.
+    - path: .cursor/rules/repository-instructions.mdc
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized retained root and Cursor agent-file edits in the active Codex session on 2026-06-29.
+      authorized_scope: Preserve required platform protocol while pruning excluded-stack guidance.
+    - path: .hermes.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized retained root agent-file edits in the active Codex session on 2026-06-29.
+      authorized_scope: Preserve required platform protocol while pruning excluded-stack guidance.
+    - path: AGENTS.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized retained root agent-file edits in the active Codex session on 2026-06-29.
+      authorized_scope: Preserve required platform protocol while pruning excluded-stack guidance.
+    - path: CLAUDE.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized retained root agent-file edits in the active Codex session on 2026-06-29.
+      authorized_scope: Preserve required platform protocol and required instruction-contract anchors while pruning excluded-stack guidance.
+    - path: GEMINI.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized retained root agent-file edits in the active Codex session on 2026-06-29.
+      authorized_scope: Preserve required platform protocol while pruning excluded-stack guidance.
+    - path: .github/instructions/docs.instructions.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized minimal edits to retained instruction files in the active Codex session on 2026-06-29.
+      authorized_scope: Fix retained documentation guidance and links that would otherwise point at removed files.
+    - path: .github/instructions/gitattributes.instructions.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized minimal edits to retained instruction files in the active Codex session on 2026-06-29.
+      authorized_scope: Fix retained guidance and links that would otherwise point at removed files.
+    - path: .github/instructions/json.instructions.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized minimal edits to retained instruction files in the active Codex session on 2026-06-29.
+      authorized_scope: Fix retained JSON guidance and links that would otherwise point at removed files.
+    - path: .github/instructions/powershell.instructions.md
+      adoption_mode: minimal-preservation
+      decision: SKIP
+      reason: Retained PowerShell style guide is externally sourced from franklesniak/PSStyleGuide; do not edit locally during adoption unless the maintainer explicitly authorizes a local fork or external-source patch.
+    - path: .github/instructions/python.instructions.md
+      adoption_mode: tailored
+      decision: MERGE
+      authorization_basis: Maintainer authorized protected instruction-file edits in the active Codex session on 2026-06-29; Python tooling remains because template-sync support is retained.
+      authorized_scope: Retain and narrow Python guidance to repository tooling and template-sync scripts, not product source.
+      tailored_authorization_basis: Maintainer authorized minimal edits to retained instruction files; retaining template-sync support makes a tailored Python-tooling scope necessary.
+    - path: .github/instructions/terraform.instructions.md
+      decision: REMOVE-LOCAL
+      authorization_basis: Maintainer authorized deleting this protected file if Terraform is removed in the active Codex session on 2026-06-29.
+      authorized_scope: .github/instructions/terraform.instructions.md only.
+      reason: Terraform module is excluded from this downstream PowerShell module repository; if the file is retained in a future repository, treat it as externally sourced from franklesniak/TerraformStyleGuide and avoid local content edits without separate authorization.
+    - path: .github/instructions/yaml.instructions.md
+      adoption_mode: minimal-preservation
+      decision: MERGE
+      authorization_basis: Maintainer authorized minimal edits to retained instruction files in the active Codex session on 2026-06-29.
+      authorized_scope: Fix retained YAML guidance and links that would otherwise point at removed files.

@@ -1,0 +1,39 @@
+name: Documentation Issue
+description: Report a typo, unclear text, broken link, or missing documentation.
+title: "[Docs] "
+labels:
+  - documentation
+  - triage
+body:
+  - type: checkboxes
+    id: pre_flight
+    attributes:
+      label: Pre-flight checklist
+      options:
+        - label: I searched existing issues for this documentation problem.
+          required: true
+        - label: This is about documentation, not a functional bug.
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Link to the file, section, or page where the issue exists.
+      placeholder: README.md#validation or docs/spec/requirements.md
+    validations:
+      required: false
+
+  - type: textarea
+    id: suggested_change
+    attributes:
+      label: Suggested change
+    validations:
+      required: false

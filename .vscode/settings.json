@@ -1,0 +1,14 @@
+{
+  "window.title": "IntuneComplianceReport",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/.github/scripts",
+    "${workspaceFolder}/.template-sync/scripts",
+    "${workspaceFolder}/tests"
+  ],
+  "[powershell]": {
+    "files.encoding": "utf8"
+  },
+  "files.associations": {
+    "**/CODEOWNERS": "ignore"
+  }
+}
