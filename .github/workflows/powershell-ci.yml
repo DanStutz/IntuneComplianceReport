@@ -252,7 +252,7 @@ jobs:
           $objBuild | Format-List
 
       - name: Upload staged module artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: IntuneComplianceReport-module
           path: artifacts/module/IntuneComplianceReport
